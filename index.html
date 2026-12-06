@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c121c"><meta name="app-version" content="3.2.7">
+<meta name="theme-color" content="#535d67"><meta name="app-version" content="3.2.8">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Sterling"><meta name="description" content="Your compact, offline-ready Sterling shift workspace.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="sterling-specialty-icon-full.png">
-<link rel="stylesheet" href="app.css?v=3.2.7"><script src="report.js?v=3.2.7" defer></script><script src="app.js?v=3.2.7" defer></script>
-<title>Sterling · Shift workspace</title></head><body>
+<meta name="apple-mobile-web-app-title" content="SPEC"><meta name="description" content="Your compact, offline-ready SPEC shift workspace.">
+<link rel="icon" href="spec-icon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="spec-icon-180.png">
+<link rel="stylesheet" href="app.css?v=3.2.8"><script src="report.js?v=3.2.8" defer></script><script src="app.js?v=3.2.8" defer></script>
+<title>SPEC · Shift workspace</title></head><body>
 <main>
-<header class="brand-header"><img src="sterling-specialty-icon-full.png" width="32" height="32" alt="Sterling Specialty"><span class="version">3.2.7</span><button id="menu-toggle" type="button" aria-label="App menu" aria-controls="app-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><nav id="app-menu" class="menu-items" aria-label="App shortcuts" hidden><a id="maintenance-request" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=PcWvcY-2bEqoNOh2Xu0gYjYirSKb_9RJnPVbEZGRGXVUOVlHOFhDN1RGUkJZVFNDSjI5NFM0WjJaNC4u&amp;origin=QRCode&amp;route=shorturl" target="_blank" rel="noopener noreferrer">Maintenance</a><a id="hazards-request" href="https://app.industrysafe.com/default.asp?__hstc=108400413.b5ab5a05ea64dff45301da1252f9e8e6.1685735468245.1732722102562.1732744063648.841&amp;__hssc=108400413.5.1732744063648&amp;__hsfp=2522753148" target="_blank" rel="noopener noreferrer">Vector</a><a id="bbs-request" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PcWvcY-2bEqoNOh2Xu0gYvc20LGvfjhIt1-2If4mnyNUMVdXTzU4VVg1V0Y2N0JMME1BS1lKQzVZSy4u&amp;origin=QRCode" target="_blank" rel="noopener noreferrer">BBS <i class="daily-dot" aria-hidden="true"></i></a><button id="report-request" type="button">Report <i class="daily-dot" aria-hidden="true"></i></button><button id="export" type="button">Export CSV</button></nav></header>
+<header class="brand-header"><img src="spec-icon-180.png" width="32" height="32" alt=""><div class="brand-heading"><h1>SPEC</h1></div><span class="version">3.2.8</span><button id="menu-toggle" type="button" aria-label="App menu" aria-controls="app-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><nav id="app-menu" class="menu-items" aria-label="App shortcuts" hidden><a id="maintenance-request" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=PcWvcY-2bEqoNOh2Xu0gYjYirSKb_9RJnPVbEZGRGXVUOVlHOFhDN1RGUkJZVFNDSjI5NFM0WjJaNC4u&amp;origin=QRCode&amp;route=shorturl" target="_blank" rel="noopener noreferrer">Maintenance</a><a id="hazards-request" href="https://app.industrysafe.com/default.asp?__hstc=108400413.b5ab5a05ea64dff45301da1252f9e8e6.1685735468245.1732722102562.1732744063648.841&amp;__hssc=108400413.5.1732744063648&amp;__hsfp=2522753148" target="_blank" rel="noopener noreferrer">Vector</a><a id="bbs-request" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PcWvcY-2bEqoNOh2Xu0gYvc20LGvfjhIt1-2If4mnyNUMVdXTzU4VVg1V0Y2N0JMME1BS1lKQzVZSy4u&amp;origin=QRCode" target="_blank" rel="noopener noreferrer">BBS <i class="daily-dot" aria-hidden="true"></i></a><button id="report-request" type="button">Report <i class="daily-dot" aria-hidden="true"></i></button><button id="export" type="button">Export CSV</button></nav></header>
 <section id="home-panel" class="panel" aria-label="Shift counters">
 <details id="mix-converter" class="utility-card" open><summary><span>Mix conversion</span><span>lb → kg</span></summary><div class="calc-row"><label class="sr-only" for="mix-input">Pounds to convert to kilograms</label><input id="mix-input" type="number" min="0" inputmode="decimal" placeholder="Pounds"><button id="calculate" type="button">Convert</button></div><output id="conversion-result" aria-live="polite"></output></details>
 <div id="mix" class="counter-grid"></div>
@@ -24,7 +24,7 @@
 </section>
 <dialog id="report-panel" aria-labelledby="report-title">
 <form id="report-form">
-  <label id="report-title" for="report-notes">Sterling report</label>
+  <label id="report-title" for="report-notes">SPEC report</label>
   <textarea id="report-notes" rows="6" placeholder="Type or use your keyboard microphone" required autofocus></textarea>
   <p id="report-error" role="status" hidden></p>
   <button class="primary-button" type="submit">Submit</button>

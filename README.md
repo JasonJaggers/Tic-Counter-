@@ -1,4 +1,4 @@
-# Sterling Specialty · 3.2.7
+# SPEC · 3.2.8
 
 Compact, offline-ready shift counters at
 https://jasonjaggers.github.io/Tic-Counter-/ (GitHub Pages, main branch).
