@@ -50,3 +50,13 @@ body{padding-top:calc(env(safe-area-inset-top) + 8px)}
 .report-summary{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 10px}
 .report-hint{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 2px 0}
 #report-notes{min-height:150px}
+
+/* Daily checklist row: shape shows state (ring = to do, filled check = done) so it reads in grayscale */
+.daily-row{display:flex;align-items:center;gap:8px;margin:8px 0 2px}
+.daily-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 12px 6px 9px;border:1px solid var(--line);border-radius:18px;background:transparent;color:var(--ink);font-size:13px;font-weight:600}
+.daily-chip .status{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;flex:none;position:relative}
+.daily-chip.done{background:var(--raised);border-color:var(--ink)}
+.daily-chip.done .status{background:var(--ink)}
+.daily-chip.done .status::after{content:"";position:absolute;left:3px;top:0;width:3px;height:6px;border:solid var(--raised);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.daily-note{margin-left:auto;font-size:11px;color:var(--muted)}
+.daily-row+.panel{margin-top:4px}

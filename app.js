@@ -96,12 +96,13 @@ $('mix-input').onkeydown=e=>{if(e.key==='Enter')$('calculate').click();};
 function dailyValue(key){try{return localStorage.getItem(key);}catch{return null;}}
 function markDaily(key){try{localStorage.setItem(key,S.workday());paintDaily();}catch{notify('Could not save the daily indicator.');}}
 function paintDaily(){const day=S.workday(),bbs=dailyValue(K.bbs)===day,report=dailyValue(K.report)===day;
+ for(const [id,done,name] of [['bbs-chip',bbs,'BBS'],['report-chip',report,'Report']]){const el=$(id);el.classList.toggle('done',done);el.setAttribute('aria-label',name+(done?' done for this workday':' not done yet for this workday'));}
  $('bbs-request').classList.toggle('done',bbs);$('report-request').classList.toggle('done',report);
- $('bbs-request').setAttribute('aria-label',bbs?'BBS selected for this workday':'Open BBS');$('report-request').setAttribute('aria-label',report?'Report sent for this workday; file another':'File a shift report with Claude');
- 
+ $('daily-note').textContent=bbs&&report?'All set':'Resets 6:10 am';
  clearTimeout(dayTimer);if(!document.hidden)dayTimer=setTimeout(paintDaily,60000-Date.now()%60000+40);
 }
 $('bbs-request').addEventListener('click',()=>markDaily(K.bbs));
+$('bbs-chip').addEventListener('click',()=>markDaily(K.bbs));
 const reportDialog=$('report-panel'),reportNotes=$('report-notes'),reportError=$('report-error');
 function reportSummary(){
  const p=[S.shift().replace(' shift',''),S.longDate(S.workday())];
@@ -117,6 +118,7 @@ $('report-request').onclick=()=>{
  try{const draft=localStorage.getItem(K.draft);if(draft&&!reportNotes.value)reportNotes.value=draft;}catch{}
  reportDialog.showModal();
 };
+$('report-chip').onclick=()=>$('report-request').onclick();
 $('report-close').onclick=()=>reportDialog.close();
 reportDialog.addEventListener('click',event=>{if(event.target===reportDialog)reportDialog.close();});
 reportDialog.addEventListener('close',()=>menuToggle.focus());
