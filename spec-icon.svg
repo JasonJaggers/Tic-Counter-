@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <title>SPEC double-ribbon S</title>
-  <rect width="512" height="512" fill="#515b65"/>
-  <path fill="#a8dcff" d="M396 92c-19 56-68 69-137 83-57 12-90 32-104 69-19-62 25-105 94-122 65-16 108-12 147-30Z"/>
-  <path fill="#a8dcff" d="M116 420c19-56 68-69 137-83 57-12 90-32 104-69 19 62-25 105-94 122-65 16-108 12-147 30Z"/>
-  <path fill="#edf8ff" d="M351 172c-21 33-55 42-99 52-43 10-66 29-75 54-7-45 22-72 67-83 42-11 76-9 107-23Zm-190 168c21-33 55-42 99-52 43-10 66-29 75-54 7 45-22 72-67 83-42 11-76 9-107 23Z"/>
+  <title>SPEC tank-level S</title>
+  <rect width="512" height="512" fill="#101315"/><rect y="300" width="512" height="212" fill="#535d67"/>
+  <path d="M356 158C334 116 268 102 222 112C170 124 150 162 160 198C174 248 250 252 300 270C352 289 368 330 348 368C326 408 262 418 214 404C186 396 166 380 154 356" fill="none" stroke="#ffffff" stroke-width="64" stroke-linecap="round"/>
 </svg>

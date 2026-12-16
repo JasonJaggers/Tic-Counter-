@@ -1,5 +1,5 @@
 'use strict';
-const REVISION='3.2.8',CACHE='sterling-specialty-cache-v41';
+const REVISION='4.1.0',CACHE='sterling-specialty-cache-v42';
 const FILES=['./','./index.html','./app.css?v='+REVISION,'./report.js?v='+REVISION,'./app.js?v='+REVISION,'./manifest.webmanifest','./spec-icon.svg','./spec-icon-180.png','./spec-icon-192.png','./spec-icon-512.png'];
 const STATIC=new Set(['app.css','report.js','app.js','manifest.webmanifest','spec-icon.svg','spec-icon-180.png','spec-icon-192.png','spec-icon-512.png']);
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));});
