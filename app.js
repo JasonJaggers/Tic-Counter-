@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const S=window.Sterling,$=id=>document.getElementById(id);
-const K={counts:'tank-counter-v1',levels:'sterling-line1-levels-v1',archives:'sterling-v2-archives',bbs:'sterling-specialty-bbs-selected-v1',report:'sterling-specialty-report-selected-v1'};
+const K={counts:'tank-counter-v1',levels:'sterling-line1-levels-v1',archives:'sterling-v2-archives',bbs:'sterling-specialty-bbs-selected-v1',report:'sterling-specialty-report-selected-v1',reports:'sterling-v21-reports',draft:'spec-report-draft-v1'};
 let toastTimer,dayTimer,storageBlocked=false;
 function notify(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),4000);}
 function read(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(e){
@@ -35,7 +35,7 @@ document.addEventListener('keydown',event=>{
  setMenu(false);
  menuToggle.focus();
 });
-const localDate=()=>new Date().toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'short'});
+const localDate=()=>S.localTime();
 function snapshot(){return {created:localDate(),counts:{...data.counts},hold:data.pounds,amd:data.amd,levels:{...levels}};}
 function download(body,type,name){const blob=new Blob([body],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 function renderCounters(){for(const name of S.COUNT_NAMES)$('n-'+name.replace(' ','-')).textContent=data.counts[name]===0?'':data.counts[name];}
@@ -90,33 +90,58 @@ function validReadings(ids){for(const id of ids){if(!$(id).validity.valid){notif
 async function share(text){if(navigator.share){try{await navigator.share({text});return;}catch(e){if(e.name==='AbortError')return;}}location.href='sms:&body='+encodeURIComponent(text);}
 $('share').onclick=()=>{if(!validReadings(['pounds','amd']))return;const lines=S.COUNT_NAMES.filter(n=>data.counts[n]>0).map(n=>n+': '+data.counts[n]);if(data.pounds!==''&&Number(data.pounds)!==0)lines.push('Hold: '+Number(data.pounds).toLocaleString('en-US')+' lb');if(data.amd!==''&&Number(data.amd)!==0)lines.push('AMD: '+data.amd+'%');if(!lines.length){notify('Nothing recorded to share.');return;}share(lines.join('\n'));};
 $('share-levels').onclick=()=>{if(!validReadings(S.LEVEL_NAMES.map(name=>'level-'+name)))return;const lines=S.LEVEL_NAMES.filter(n=>levels[n]!==''&&Number(levels[n])>0).map(n=>n+': '+levels[n]+'%');if(!lines.length){notify('No levels recorded to share.');return;}share(lines.join('\n'));};
-$('export').onclick=()=>{const rows=[['Timestamp','Mix 1','Mix 2','Mix 3','Pounds','AMD %','AA','NA','AN'],[new Date().toISOString(),...S.COUNT_NAMES.slice(0,3).map(n=>data.counts[n]),data.pounds,data.amd,...S.COUNT_NAMES.slice(3).map(n=>data.counts[n])]];download(rows.map(row=>row.map(S.csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8','sterling-counts-'+S.workday()+'.csv');};
+$('export').onclick=()=>{const head=['Timestamp','Workday','Shift','Mix 1','Mix 2','Mix 3','Pounds','AMD %','AA','NA','AN',...S.LEVEL_NAMES.map(n=>n+' level %')];const row=[new Date().toISOString(),S.workday(),S.shift(),...S.COUNT_NAMES.slice(0,3).map(n=>data.counts[n]),data.pounds,data.amd,...S.COUNT_NAMES.slice(3).map(n=>data.counts[n]),...S.LEVEL_NAMES.map(n=>levels[n])];download([head,row].map(r=>r.map(S.csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8','sterling-counts-'+S.workday()+'.csv');};
 $('calculate').onclick=()=>{const input=$('mix-input'),n=Number(input.value);if(input.value.trim()===''||!Number.isFinite(n)||n<0){notify('Enter a pounds value of zero or greater.');input.focus();return;}$('conversion-result').textContent=Math.ceil(n/2.205).toLocaleString('en-US')+' kg';input.blur();};
 $('mix-input').onkeydown=e=>{if(e.key==='Enter')$('calculate').click();};
 function dailyValue(key){try{return localStorage.getItem(key);}catch{return null;}}
 function markDaily(key){try{localStorage.setItem(key,S.workday());paintDaily();}catch{notify('Could not save the daily indicator.');}}
 function paintDaily(){const day=S.workday(),bbs=dailyValue(K.bbs)===day,report=dailyValue(K.report)===day;
  $('bbs-request').classList.toggle('done',bbs);$('report-request').classList.toggle('done',report);
- $('bbs-request').setAttribute('aria-label',bbs?'BBS selected for this workday':'Open BBS');$('report-request').setAttribute('aria-label',report?'Report selected for this workday; open ChatGPT':'Give a shift report in ChatGPT');
+ $('bbs-request').setAttribute('aria-label',bbs?'BBS selected for this workday':'Open BBS');$('report-request').setAttribute('aria-label',report?'Report sent for this workday; file another':'File a shift report with Claude');
  
  clearTimeout(dayTimer);if(!document.hidden)dayTimer=setTimeout(paintDaily,60000-Date.now()%60000+40);
 }
 $('bbs-request').addEventListener('click',()=>markDaily(K.bbs));
 const reportDialog=$('report-panel'),reportNotes=$('report-notes'),reportError=$('report-error');
-$('report-request').onclick=()=>{reportError.hidden=true;reportDialog.showModal();};
-reportDialog.addEventListener('click',event=>{
- if(event.target===reportDialog)reportDialog.close();
-});
+function reportSummary(){
+ const p=[S.shift().replace(' shift',''),S.longDate(S.workday())];
+ const counted=S.COUNT_NAMES.filter(n=>data.counts[n]>0).map(n=>n+' '+data.counts[n]);
+ p.push(counted.length?counted.join(', '):'no counts yet');
+ if(S.LEVEL_NAMES.some(n=>levels[n]!==''))p.push('tank levels');
+ if(data.pounds!==''&&Number(data.pounds)!==0)p.push('hold');
+ $('report-summary').textContent='Includes '+p.join(' · ');
+}
+function showReportError(text){reportError.textContent=text;reportError.hidden=!text;}
+$('report-request').onclick=()=>{
+ showReportError('');reportSummary();
+ try{const draft=localStorage.getItem(K.draft);if(draft&&!reportNotes.value)reportNotes.value=draft;}catch{}
+ reportDialog.showModal();
+};
+$('report-close').onclick=()=>reportDialog.close();
+reportDialog.addEventListener('click',event=>{if(event.target===reportDialog)reportDialog.close();});
 reportDialog.addEventListener('close',()=>menuToggle.focus());
+reportNotes.addEventListener('input',()=>{try{localStorage.setItem(K.draft,reportNotes.value);}catch{}});
+function saveReport(record){
+ const list=array(read(K.reports,[]));
+ return persist(K.reports,[record,...list].slice(0,60));
+}
 $('report-form').onsubmit=event=>{
  event.preventDefault();
  const notes=reportNotes.value.trim();
- const url='https://chatgpt.com/?q='+encodeURIComponent('Sterling report\n\n'+notes);
- const error=!notes?'Enter your report.':!navigator.onLine?'Reconnect to open ChatGPT.':url.length>14000?'Shorten the report to open it in ChatGPT.':'';
- if(error){reportError.textContent=error;reportError.hidden=false;reportNotes.focus();return;}
+ if(!notes){showReportError('Enter your report.');reportNotes.focus();return;}
+ if(!navigator.onLine){showReportError('Reconnect to send it to Claude. Your draft is saved.');return;}
+ const record=S.buildRecord({notes,data,levels});
+ const url=S.claudeURL(record);
+ if(url.length>S.MAX_URL){showReportError('That report is too long to send in one go. Shorten it a little.');reportNotes.focus();return;}
+ // Copy as a backup in case Claude opens without the text filled in.
+ try{navigator.clipboard?.writeText(S.buildPrompt(record)).catch(()=>{});}catch{}
  window.open(url,'_blank','noopener,noreferrer');
+ saveReport(record);
+ try{localStorage.removeItem(K.draft);}catch{}
+ reportNotes.value='';
  markDaily(K.report);
  reportDialog.close();
+ notify('Opened Claude. The report is also copied, so you can paste it if it shows up empty.');
 };
 function loadCalendar(){if($('calendar-holder').childElementCount||!navigator.onLine)return;
  const iframe=document.createElement('iframe');iframe.title='Google Calendar agenda';iframe.loading='lazy';iframe.referrerPolicy='no-referrer';iframe.src='https://calendar.google.com/calendar/embed?mode=AGENDA&showTitle=0&showCalendars=0&showPrint=0&showTabs=0&ctz=America%2FChicago&src=jasonjaggers%40gmail.com';$('calendar-holder').append(iframe);

@@ -42,3 +42,11 @@ body{padding-top:calc(env(safe-area-inset-top) + 8px)}
 
 /* Keep the blue buttons visually distinct after a press. */
 .unload-grid .plus:active{background:#ecf7ff}
+
+/* 4.1 report dialog */
+.report-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+#report-form .report-top label{margin:0}
+#report-close{display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--muted)}
+.report-summary{font-size:13px;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.report-hint{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 2px 0}
+#report-notes{min-height:150px}

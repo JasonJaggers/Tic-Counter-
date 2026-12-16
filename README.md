@@ -1,4 +1,4 @@
-# SPEC · 3.2.8
+# SPEC · 4.1.0
 
 Compact, offline-ready shift counters at
 https://jasonjaggers.github.io/Tic-Counter-/ (GitHub Pages, main branch).
@@ -6,9 +6,15 @@ No runtime packages, backend, embedded spreadsheet, API key or OAuth secret.
 
 ## Report
 
-Choose **Report** from the menu, then type or use your keyboard microphone.
-**Submit** opens ChatGPT with “Sterling report” followed by your text in the
-composer. Send it from ChatGPT.
+Choose **Report** from the menu and type or dictate with the keyboard mic. The
+dialog shows what it will include (shift, date, counts, levels, hold). **File
+with Claude** opens Claude with your words, a snapshot of the counters and the
+column map for the Shift Log History sheet artifact
+(https://claude.ai/artifact/2QWxcnFddLcH9gA435nSGz). Claude adds or updates the
+row on the Shift Log tab and the App Reports 2.1 tab, then reads it back. The
+full message is also copied to the clipboard in case Claude opens empty. Drafts
+are kept until sent, and each sent report is kept on the device
+(sterling-v21-reports, last 60). **Shift log** in the menu opens the sheet.
 
 ## Retained features and daily dots
 
@@ -28,13 +34,13 @@ a saved pre-reset snapshot. Stored reports and reset snapshots remain in the exi
 ## Offline, speed and updating
 
 The critical app shell is precached atomically. Only named same-origin static
-assets are cached; Google, ChatGPT, authenticated requests and other APIs are not.
+assets are cached; Google, Claude, ChatGPT, authenticated requests and other APIs are not.
 Navigation falls back to the cached shell after a short network deadline. Asset
 version keys and a matching HTML revision prevent incompatible offline bundles.
 The new worker retires old app caches without clearing localStorage.
 
 The calendar is always expanded and loads when a connection is available. System fonts and inline icons avoid font/icon network dependencies.
-Counters keep working offline. ChatGPT needs a connection.
+Counters keep working offline. Filing a report needs a connection.
 
 ## Development checks
 
@@ -48,7 +54,7 @@ node tests/browser.cjs
 ```
 
 Browser checks require Chromium and Node.js with the built-in WebSocket API. They use an isolated profile, synthetic fixtures and mocked
-ChatGPT handoff; no live report is submitted. Screenshots and
+Claude handoff; no live report is submitted. Screenshots and
 results go to /tmp/sterling-qa. They verify migration, daily dots, report text, reset/save failure, the menu, offline reload and
 320/375/390/768/1280px layouts. Pure tests verify Central/DST dates, schema handling,
 exact sheet mapping, blank versus zero, safe CSV and service-worker cache boundaries.
